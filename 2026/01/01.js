@@ -13,9 +13,17 @@ input.forEach((n) => {
 const sortedVals = counts
   .entries()
   .toArray()
-  .sort(([, a], [, b]) => a - b)
-  .reverse()
-  .map(([a, b]) => parseInt(a));
+  .sort(([, a], [, b]) => a - b);
 
-const product = sortedVals[0] * sortedVals[1] * sortedVals[2];
-console.log(product);
+const mostCommonNumber = sortedVals.reverse().map(([a, b]) => parseInt(a));
+
+const product1 =
+  mostCommonNumber[0] * mostCommonNumber[1] * mostCommonNumber[2];
+console.log({ part1: product1 });
+
+// part2
+// product of least often appearing id
+const leastCommon = sortedVals.reverse().map(([a, b]) => parseInt(a));
+const product2 = leastCommon[0] * leastCommon[1] * leastCommon[2];
+
+console.log({ part2: product2 });
